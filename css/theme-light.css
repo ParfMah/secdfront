@@ -1,0 +1,282 @@
+/**
+ * SECUREDEAL — Thème Clair & Doré
+ * Fond blanc/crème dominant · Contraste journée & soirée · Accents or conservés
+ * Ce fichier surcharge les backgrounds sombres sans toucher au hero ni à la nav
+ */
+
+/* ─── VARIABLES OVERRIDES ───────────────────────────────────── */
+:root {
+  --page-bg:        #FAF8F3;   /* Crème chaud dominant */
+  --section-bg:     #FFFFFF;   /* Blanc pur pour sections */
+  --section-alt:    #F4F1E8;   /* Crème léger pour alternances */
+  --card-bg:        #FFFFFF;
+  --card-border:    #E8E2D0;
+  --text-primary:   #1A1810;   /* Brun très sombre, pas noir pur */
+  --text-secondary: #6B6550;   /* Brun moyen */
+  --text-muted:     #9E9580;   /* Beige moyen */
+  --input-bg:       #FFFFFF;
+  --input-border:   #D8D0BC;
+  --shadow-card-light: 0 2px 12px rgba(0,0,0,0.08), 0 0 0 1px rgba(201,162,39,0.12);
+}
+
+/* ─── PAGE BASE ──────────────────────────────────────────────── */
+html, body {
+  background-color: var(--page-bg) !important;
+}
+
+/* ─── SECTIONS DE CONTENU (non-hero) ──────────────────────────
+   On cible les sections après le hero qui ont un bg sombre
+*/
+.section,
+section.section,
+main section:not(.hero-section):not(.section--hero) {
+  background: var(--section-bg) !important;
+}
+
+/* Alternance de sections */
+section:nth-of-type(even):not(.hero-section):not([class*="hero"]):not([id="hero"]) {
+  background: var(--section-alt) !important;
+}
+
+/* ─── TITRES ET TEXTES ──────────────────────────────────────── */
+/* Dans les sections claires, les textes blancs deviennent sombres */
+.section h1, .section h2, .section h3, .section h4,
+.section .section-title, .section [class*="title"]:not([class*="hero"]) {
+  color: var(--text-primary) !important;
+}
+.section p, .section li, .section span:not(.badge):not([class*="gold"]):not([class*="btn"]) {
+  color: var(--text-secondary);
+}
+.section-label {
+  color: var(--color-gold) !important;
+  background: rgba(201,162,39,0.1) !important;
+  border-color: rgba(201,162,39,0.25) !important;
+}
+
+/* ─── CARTES ────────────────────────────────────────────────── */
+.feature-card,
+.product-card,
+.card,
+[class*="card"]:not([class*="hero"]) {
+  background: var(--card-bg) !important;
+  border-color: var(--card-border) !important;
+  box-shadow: var(--shadow-card-light) !important;
+  color: var(--text-primary) !important;
+}
+.feature-card .feature-title,
+.product-card .product-title,
+[class*="card"] [class*="title"] {
+  color: var(--text-primary) !important;
+}
+.feature-card .feature-desc,
+.product-card .product-desc {
+  color: var(--text-secondary) !important;
+}
+
+/* ─── FORMULAIRES ───────────────────────────────────────────── */
+.form-control, .form-group input, .form-group select, .form-group textarea,
+input.form-control, select.form-control, textarea.form-control {
+  background: var(--input-bg) !important;
+  border-color: var(--input-border) !important;
+  color: var(--text-primary) !important;
+}
+.form-control::placeholder { color: var(--text-muted) !important; }
+.form-label, label { color: var(--text-secondary) !important; }
+
+/* ─── NAVS INTERNES / ONGLETS ───────────────────────────────── */
+.nav-tabs, .tab-nav, [class*="tabs"] {
+  border-color: var(--card-border) !important;
+  background: transparent !important;
+}
+
+/* ─── LISTES / STEPS / TIMELINE ─────────────────────────────── */
+.timeline-step, .step-card, [class*="step"]:not([class*="btn"]) {
+  background: var(--card-bg) !important;
+  border-color: var(--card-border) !important;
+}
+
+/* ─── FAQ ───────────────────────────────────────────────────── */
+.faq-item, .accordion-item, [class*="faq"] {
+  background: var(--card-bg) !important;
+  border-color: var(--card-border) !important;
+}
+.faq-q, .accordion-header, [class*="faq-q"] {
+  color: var(--text-primary) !important;
+}
+.faq-a, .accordion-body, [class*="faq-a"] {
+  color: var(--text-secondary) !important;
+}
+
+/* ─── FOOTER ────────────────────────────────────────────────── */
+footer, .footer {
+  background: #1A1810 !important; /* footer reste sombre */
+  color: rgba(255,255,255,0.7) !important;
+}
+footer a, .footer a { color: rgba(255,255,255,0.5) !important; }
+footer a:hover, .footer a:hover { color: var(--color-gold) !important; }
+
+/* ─── HERO — RESTE SOMBRE (identité de marque) ──────────────── */
+.hero-section, [class*="hero"], section[style*="gradient-hero"],
+section[style*="gradient_hero"], section[style*="var(--gradient-hero)"] {
+  background: var(--gradient-hero) !important;
+}
+/* Textes dans le hero restent blancs */
+.hero-section *, [class*="hero"] * { /* hérite de la section */ }
+
+/* ─── HEADER / NAV — reste sombre avec fond translucide ─────── */
+.site-header, header, #site-header {
+  background: rgba(250,248,243,0.95) !important;
+  border-bottom: 1px solid var(--card-border) !important;
+  backdrop-filter: blur(16px) !important;
+}
+.site-header .scrolled, .site-header.scrolled {
+  background: rgba(250,248,243,0.98) !important;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.08) !important;
+}
+/* Logo et liens de nav */
+.nav-logo { color: #1A1810 !important; }
+.nav-logo span { color: var(--color-gold) !important; }
+.nav-links a, .nav-link { color: #4A4535 !important; }
+.nav-links a:hover, .nav-link:hover { color: var(--color-gold) !important; }
+/* Hamburger */
+.hamburger span { background: #1A1810 !important; }
+
+/* ─── MOBILE MENU ───────────────────────────────────────────── */
+.mobile-menu, #mobile-menu {
+  background: #FFFFFF !important;
+  border-color: var(--card-border) !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.12) !important;
+}
+.mobile-menu a { color: #1A1810 !important; }
+.mobile-menu a:hover { color: var(--color-gold) !important; }
+
+/* ─── BOUTONS ───────────────────────────────────────────────── */
+.btn--outline-white {
+  border-color: var(--color-gold) !important;
+  color: var(--color-gold) !important;
+}
+.btn--ghost { color: #4A4535 !important; }
+.btn--ghost:hover { background: rgba(201,162,39,0.08) !important; }
+
+/* ─── BADGES ────────────────────────────────────────────────── */
+.badge--escrow  { background:rgba(201,162,39,0.12)!important; color:#8B6914!important; border-color:rgba(201,162,39,0.25)!important; }
+.badge--active  { background:rgba(16,185,129,0.1)!important;  color:#047857!important; border-color:rgba(16,185,129,0.25)!important; }
+.badge--pending { background:rgba(245,158,11,0.1)!important;  color:#B45309!important; border-color:rgba(245,158,11,0.25)!important; }
+.badge--danger  { background:rgba(239,68,68,0.1)!important;   color:#B91C1C!important; border-color:rgba(239,68,68,0.25)!important; }
+
+/* ─── PAGINATION ────────────────────────────────────────────── */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 20px 0 32px;
+}
+.page-btn {
+  min-width: 38px; height: 38px;
+  padding: 0 10px;
+  background: #FFFFFF;
+  border: 1.5px solid var(--card-border);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center;
+}
+.page-btn:hover:not(:disabled) {
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+  background: rgba(201,162,39,0.06);
+}
+.page-btn.active {
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+  color: #000;
+}
+.page-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.page-btn.dots {
+  border: none;
+  background: transparent;
+  cursor: default;
+  color: var(--text-muted);
+}
+
+/* ─── INPUTS DARK OVERRIDES ─────────────────────────────────── */
+input[style*="background:rgba(255,255,255,0.05)"],
+input[style*="background: rgba(255,255,255,0.05)"],
+select[style*="background:rgba(255,255,255"],
+select[style*="background: rgba(255,255,255"] {
+  background: var(--input-bg) !important;
+  border-color: var(--input-border) !important;
+  color: var(--text-primary) !important;
+}
+
+/* ─── RULE-BOX / ESCROW BOXES ───────────────────────────────── */
+.rule-box {
+  background: #FFFFFF !important;
+  border: 1.5px solid var(--card-border) !important;
+  box-shadow: var(--shadow-card-light) !important;
+}
+.rule-box li, .rule-box p { color: var(--text-secondary) !important; }
+
+/* ─── HOW-IT-WORKS — grille 2 colonnes → 1 sur mobile ───────── */
+@media (max-width: 768px) {
+  .escrow-2col,
+  div[style*="grid-template-columns:1fr 1fr"],
+  div[style*="grid-template-columns: 1fr 1fr"] {
+    grid-template-columns: 1fr !important;
+    overflow: hidden !important;
+  }
+  /* Sections sections padding mobile */
+  .section { padding-left: 16px !important; padding-right: 16px !important; }
+  div[style*="overflow:hidden"] { max-width: 100% !important; }
+}
+
+/* ─── SCROLL HORIZONTAL GLOBAL ──────────────────────────────── */
+html, body { overflow-x: hidden !important; max-width: 100vw !important; }
+*, *::before, *::after { box-sizing: border-box; }
+img, video, canvas, svg, table { max-width: 100% !important; }
+
+/* ─── PRODUCT CARD PRICE (dark text on light bg) ────────────── */
+.product-price { color: var(--text-primary) !important; }
+.product-price .product-price-currency { color: var(--color-gold) !important; }
+
+/* ─── SCROLL-TO-TOP BTN ─────────────────────────────────────── */
+#scroll-top, .scroll-top-btn, #scrollTop {
+  background: var(--color-gold) !important;
+  color: #000 !important;
+  box-shadow: 0 4px 16px rgba(201,162,39,0.35) !important;
+}
+
+/* ─── CATEGORY BUTTONS ──────────────────────────────────────── */
+.cat-btn {
+  background: #FFFFFF !important;
+  border-color: var(--card-border) !important;
+  color: var(--text-secondary) !important;
+}
+.cat-btn:hover, .cat-btn.active {
+  background: var(--color-gold) !important;
+  border-color: var(--color-gold) !important;
+  color: #000 !important;
+}
+
+/* ─── SECTION LABEL PILL ────────────────────────────────────── */
+.section-label {
+  background: rgba(201,162,39,0.1) !important;
+  color: #8B6914 !important;
+  border: 1px solid rgba(201,162,39,0.25) !important;
+}
+
+/* ─── DARK SECTIONS QUI DOIVENT RESTER SOMBRES ──────────────── */
+/* Hero, footer, nav restent sombres — déjà géré ci-dessus */
+/* Certains accents de section gardent un fond or-crème */
+section[style*="background:#080800"],
+section[style*="background: #080800"] {
+  background: #2A2400 !important; /* brun très sombre au lieu de noir */
+}
